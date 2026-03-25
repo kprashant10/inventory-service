@@ -12,7 +12,9 @@ public class SecurityConfig {
 
     private final JwtUtil util;
 
-    public SecurityConfig(JwtUtil util) { this.util = util; }
+    public SecurityConfig(JwtUtil util) {
+        this.util = util;
+    }
 
     @Bean
     public SecurityFilterChain filter(HttpSecurity http) throws Exception {
@@ -24,7 +26,10 @@ public class SecurityConfig {
                 .anyRequest().authenticated()
         );
 
-        http.addFilterBefore(new JwtFilter(util), UsernamePasswordAuthenticationFilter.class);
+        http.addFilterBefore(
+                new JwtFilter(util),
+                UsernamePasswordAuthenticationFilter.class
+        );
 
         return http.build();
     }
